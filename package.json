@@ -1,0 +1,7 @@
+{
+  "name": "khademul-quran",
+  "private": true,
+  "scripts": { "dev": "next dev", "build": "next build", "deploy": "next build && wrangler deploy" },
+  "dependencies": { "next": "^16.2.0", "react": "^19.2.0", "react-dom": "^19.2.0" },
+  "devDependencies": { "wrangler": "^4.0.0" }
+}
