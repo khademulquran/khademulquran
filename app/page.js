@@ -3,19 +3,20 @@ import { site } from "../lib/site";
 export default function Home() {
   return (
     <>
-      <nav>
-        <strong>{site.name}</strong>
-        <a href="#about">পরিচিতি</a>
-        <a href="#work">কার্যক্রম</a>
-        <a href="#plans">পরিকল্পনা</a>
-        <a href="#help">জরুরি নম্বর</a>
-        <a href="#contact">যোগাযোগ</a>
-      </nav>
-
-      <header>
-        <h1>{site.name}</h1>
-        <p>{site.tagline}</p>
-      </header>
+      <div id="top" className="portal">
+        <header>
+          <h1>📖 {site.name}</h1>
+          <p>শিক্ষা • স্বাস্থ্য • কর্মসংস্থান • মানবিক সেবা</p>
+          <p className="tagline">{site.tagline}</p>
+        </header>
+        <nav>
+          {site.menu.map(([icon, label, href]) => (
+            <a key={label} href={href}>
+              <span aria-hidden="true">{icon}</span> {label}
+            </a>
+          ))}
+        </nav>
+      </div>
 
       <main>
         <section id="about">
@@ -40,6 +41,11 @@ export default function Home() {
           <ul>{site.plans.map((p) => <li key={p}>{p}</li>)}</ul>
         </section>
 
+        <section id="soon">
+          <h2>শীঘ্রই আসছে</h2>
+          <p>সদস্য সেবা, চাকরি, মানবিক সহায়তা, ডোনেশন ও হিসাবের পেজ তৈরি হচ্ছে।</p>
+        </section>
+
         <section id="help">
           <h2>সরকারি জরুরি নম্বর</h2>
           <ul>
@@ -53,6 +59,7 @@ export default function Home() {
           <h2>যোগাযোগ</h2>
           <p>{site.address}</p>
           <p>{site.phone}</p>
+          <p><a href={site.facebook}>আমাদের ফেসবুক পেজ</a></p>
         </section>
       </main>
     </>
