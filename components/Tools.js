@@ -27,3 +27,17 @@ export function ShareButton() {
   }
   return <button className="small" onClick={share}>{done ? "✓ Link copied" : "🔗 Share"}</button>;
 }
+
+export function Menu({ children }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button className="burger" aria-expanded={open} aria-label="Menu" onClick={() => setOpen(!open)}>
+        {open ? "✕" : "☰"}
+      </button>
+      <div className={open ? "menu open" : "menu"} onClick={(e) => e.target.closest("a") && setOpen(false)}>
+        {children}
+      </div>
+    </>
+  );
+}
