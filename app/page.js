@@ -8,6 +8,7 @@ export default function Home() {
           <h1>📖 {site.name}</h1>
           <p>শিক্ষা • স্বাস্থ্য • কর্মসংস্থান • মানবিক সেবা</p>
           <p className="tagline">{site.tagline}</p>
+          <p className="cta"><a href="/register">সদস্য হোন</a> <a href="/login">লগইন</a></p>
         </header>
         <nav>
           {site.menu.map(([icon, label, href]) => (
