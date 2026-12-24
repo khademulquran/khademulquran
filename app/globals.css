@@ -27,3 +27,9 @@ dl > div { padding: .5rem 0; border-bottom: 1px solid var(--line); }
 dt { font-weight: 600; }
 footer { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 2rem; background: var(--navy); color: #fff; padding: 2.5rem 5vw; }
 footer a { color: #fff; }
+.en, html[data-lang="en"] .bn { display: none; }
+html[data-lang="en"] .en { display: inline; }
+button.small { background: transparent; color: var(--navy); padding: .2rem .7rem; font-size: .9rem; }
+footer button.small { color: #fff; border-color: #fff; margin-top: .8rem; }
+.call { text-align: center; }
+main article { margin: .8rem 0; }
