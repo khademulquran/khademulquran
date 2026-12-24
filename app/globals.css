@@ -33,3 +33,18 @@ button.small { background: transparent; color: var(--navy); padding: .2rem .7rem
 footer button.small { color: #fff; border-color: #fff; margin-top: .8rem; }
 .call { text-align: center; }
 main article { margin: .8rem 0; }
+ul { padding-left: 1.2rem; }
+.social { text-align: center; background: var(--soft); padding: 2rem 5vw; }
+.social .cta { margin-top: .8rem; }
+.burger { display: none; }
+.menu { flex: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-left: 2rem; }
+@media (max-width: 1050px) {
+  .burger { display: block; font-size: 1.4rem; line-height: 1; padding: .5rem .8rem; }
+  .menu { display: none; flex: 0 0 100%; margin: 0; }
+  .menu.open { display: block; }
+  .menu nav, .menu .actions { display: grid; gap: .5rem; }
+  .menu a, .menu .actions button { display: block; text-align: center; border: 1px solid var(--line); border-radius: .5rem; padding: .7rem; }
+  .menu a.btn { border-color: var(--navy); }
+  .menu .actions { margin-top: .5rem; }
+  .hero { padding: 2.5rem 5vw; }
+}
