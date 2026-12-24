@@ -1,5 +1,7 @@
 import "./globals.css";
 import { site } from "../lib/site";
+import T from "../components/T";
+import { LangButton, ShareButton, Menu } from "../components/Tools";
 
 export const metadata = {
   title: `${site.name} | ${site.motto}`,
@@ -9,7 +11,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="bn">
+    <html lang="bn" suppressHydrationWarning>
       <head>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" />
       </head>
@@ -19,32 +21,47 @@ export default function RootLayout({ children }) {
             <img src="/logo.svg" alt="" width="44" height="44" />
             <span><strong>{site.name}</strong><small>{site.english}</small></span>
           </a>
+          <Menu>
           <nav>
-            <a href="/#about">পরিচিতি</a>
-            <a href="/#work">কার্যক্রম</a>
-            <a href="/blog">ব্লগ</a>
-            <a href="/#contact">যোগাযোগ</a>
+            <a href="/about"><T bn="আমাদের সম্পর্কে" en="About us" /></a>
+            <a href="/#work"><T bn="কার্যক্রম" en="Our work" /></a>
+            <a href="/#training"><T bn="প্রশিক্ষণ" en="Training" /></a>
+            <a href="/blog"><T bn="ব্লগ" en="Blog" /></a>
+            <a href={site.news}><T bn="রাজদর্পণ" en="Rajdarpon News" /></a>
+            <a href="/donate"><T bn="অনুদান" en="Donate" /></a>
           </nav>
           <div className="actions">
-            <a href="/login">লগইন</a>
-            <a href="/register" className="btn">সদস্য হোন</a>
+            <LangButton />
+            <a href="/login"><T bn="লগইন" en="Log in" /></a>
+            <a href="/register" className="btn"><T bn="সদস্য হোন" en="Join" /></a>
           </div>
+          </Menu>
         </header>
         {children}
-        <footer id="contact">
+        <div className="social">
+          <h3><T bn="আমাদের সাথে থাকুন" en="Follow us" /></h3>
+          <p className="cta">
+            <a className="btn" href={site.facebook}>Facebook</a>
+            <a className="btn" href={site.youtube}>YouTube</a>
+            <a className="btn" href={site.tiktok}>TikTok</a>
+          </p>
+        </div>
+        <footer>
           <div>
             <h3>{site.name}</h3>
-            <p>{site.type}<br />গভঃ রেজিঃ নং {site.reg}</p>
+            <p><T bn="গভঃ রেজিঃ নং" en="Govt. Reg. No." /> {site.reg}</p>
+            <ShareButton />
           </div>
           <div>
-            <h3>যোগাযোগ</h3>
-            <p>{site.address}</p>
-            {site.phone && <p>{site.phone}</p>}
-            <p><a href={site.facebook}>ফেসবুক পেজ</a></p>
+            <h3><T bn="যোগাযোগ" en="Contact" /></h3>
+            <p><T bn="৫১ এ, রিসোর্সফুল পল্টন সিটি, ঢাকা-১০০০" en="51/A, Resourceful Paltan City, Dhaka-1000" /></p>
+            {site.phones.map((n) => <p key={n}><a href={`tel:${n.replace("-", "")}`}>{n}</a></p>)}
           </div>
           <div>
-            <h3>লিংক</h3>
-            <p><a href="/blog">ব্লগ</a><br /><a href="/register">সদস্য নিবন্ধন</a><br /><a href="/login">সদস্য লগইন</a></p>
+            <h3><T bn="লিংক" en="Links" /></h3>
+            <p><a href="/about"><T bn="আমাদের সম্পর্কে" en="About us" /></a></p>
+            <p><a href="/donate"><T bn="অনুদান" en="Donate" /></a></p>
+            <p><a href={site.news}><T bn="রাজদর্পণ" en="Rajdarpon News" /></a></p>
           </div>
         </footer>
       </body>
