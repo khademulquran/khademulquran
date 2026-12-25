@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
 import T from "../../components/T";
 import { LangButton } from "../../components/Tools";
+import "./dashboard.css";
 
 const menu = [["home", "🏠", "ড্যাশবোর্ড", "Dashboard"], ["card", "🪪", "পরিচয়পত্র", "ID card"],
   ["profile", "👤", "প্রোফাইল", "Profile"], ["ref", "🤝", "রেফারেল ও শেয়ার", "Referral & share"],
@@ -15,6 +16,8 @@ export default function Dashboard() {
   const [tab, setTab] = useState("home");
   const [count, setCount] = useState("…");
   const [dark, setDark] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [months, setMonths] = useState([]);
   const [msg, setMsg] = useState("লোড হচ্ছে...");
 
   useEffect(() => {
@@ -28,10 +31,12 @@ export default function Dashboard() {
       setMsg("");
       const r = await supabase.rpc("my_referral_count");
       setCount(r.error ? "—" : r.data);
+      const m = await supabase.rpc("my_referral_months");
+      setMonths(m.error ? [] : m.data);
     })();
   }, []);
 
-  const go = (k) => { setTab(k); setMsg(""); };
+  const go = (k) => { setTab(k); setMsg(""); setOpen(false); };
   async function logout() {
     await supabase.auth.signOut();
     window.location.href = "/";
@@ -58,11 +63,20 @@ export default function Dashboard() {
     try { localStorage.setItem("dark", dark ? "0" : "1"); } catch {}
   }
 
-  if (!p) return <main><p>{msg}</p><button onClick={logout}>লগআউট</button></main>;
+  if (!p) return <main className="kq-load"><p>{msg}</p><button onClick={logout}>লগআউট</button></main>;
   const id = "KQ-" + String(p.member_no).padStart(4, "0");
   const done = Math.round((fields.filter(([k]) => p[k]).length / fields.length) * 100);
   const joined = new Date(p.created_at).toLocaleDateString("bn-BD");
   const invite = `খাদেমুল কুরআনে যুক্ত হোন। রেফারেল কোড: ${id}`;
+
+  const bars = [5, 4, 3, 2, 1, 0].map((back) => {
+    const d = new Date();
+    d.setDate(1);
+    d.setMonth(d.getMonth() - back);
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    return { key, label: d.toLocaleDateString("bn-BD", { month: "short" }), total: Number(months.find((m) => m.month === key)?.total || 0) };
+  });
+  const max = Math.max(1, ...bars.map((b) => b.total));
 
   async function share() {
     const url = `${window.location.origin}/register?ref=${id}`;
@@ -73,8 +87,9 @@ export default function Dashboard() {
   }
 
   return (
-    <div className={dark ? "dash dark" : "dash"}>
+    <div className={`kq ${dark ? "dark" : ""} ${open ? "open" : ""}`}>
       <aside>
+        <a className="logo" href="/"><img src="/logo.svg" alt="" width="36" height="36" /> খাদেমুল কুরআন</a>
         {menu.map(([k, icon, bn, en]) => (
           <button key={k} className={tab === k ? "on" : ""} onClick={() => go(k)}>{icon} <T bn={bn} en={en} /></button>
         ))}
@@ -82,7 +97,16 @@ export default function Dashboard() {
         <button onClick={logout}>🚪 <T bn="লগআউট" en="Log out" /></button>
       </aside>
 
-      <div className="panel">
+      <div className="main">
+        <header className="top">
+          <button className="burger2" aria-label="Menu" onClick={() => setOpen(!open)}>☰</button>
+          <a href="/">← <T bn="ওয়েবসাইট" en="Website" /></a>
+          <span className="grow" />
+          <LangButton />
+          <button className="small" onClick={toggleDark}>{dark ? "☀️" : "🌙"}</button>
+          <span className="avatar" title={p.full_name}>{(p.full_name || "?").charAt(0)}</span>
+        </header>
+        <div className="panel">
         <h2><T bn="স্বাগতম," en="Welcome," /> {p.full_name}</h2>
 
         {tab === "home" && (
@@ -92,6 +116,20 @@ export default function Dashboard() {
               <div className="s2"><b>{count}</b><T bn="আপনার রেফারেল" en="Your referrals" /></div>
               <div className="s3"><b>{done}%</b><T bn="প্রোফাইল সম্পূর্ণ" en="Profile complete" /></div>
               <div className="s4"><b>{joined}</b><T bn="যোগদানের তারিখ" en="Joined" /></div>
+            </div>
+            <div className="charts">
+              <div className="box">
+                <h3><T bn="মাসভিত্তিক রেফারেল" en="Referrals by month" /></h3>
+                <div className="chart">
+                  {bars.map((x) => (
+                    <div key={x.key}><b>{x.total}</b><i style={{ height: `${(x.total / max) * 100}%` }} /><small>{x.label}</small></div>
+                  ))}
+                </div>
+              </div>
+              <div className="box">
+                <h3><T bn="প্রোফাইল" en="Profile" /></h3>
+                <div className="donut" style={{ background: `conic-gradient(#1aa67c ${done}%, var(--line) 0)` }}><span>{done}%</span></div>
+              </div>
             </div>
             <div className="box">
               <h3><T bn="দ্রুত কাজ" en="Quick actions" /></h3>
@@ -155,6 +193,7 @@ export default function Dashboard() {
           </>
         )}
         <p role="status">{msg}</p>
+        </div>
       </div>
     </div>
   );
