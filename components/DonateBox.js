@@ -54,7 +54,7 @@ export default function DonateBox() {
           </div>
         ))}
       </div>
-      <p className="give-note">🧾 <T bn="টাকা পাঠানোর পর ট্রানজেকশন আইডি 01758-681888 নম্বরে মেসেজ করে রসিদ নিন।" en="After sending, message the transaction ID to 01758-681888 to get a receipt." /></p>
+      <p className="give-note">🧾 <T bn="টাকা পাঠানোর পর ট্রানজেকশন আইডি 01758-681888 নম্বরে মেসেজ করে রসিদ নিন।" en="After sending, message the transaction ID to 01758-681888 to get a receipt." /> ✉️ <a href="mailto:khademulquran18@gmail.com">khademulquran18@gmail.com</a></p>
     </div>
   );
 }
