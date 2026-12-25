@@ -1,18 +1,24 @@
 "use client";
 import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
+import T from "../../components/T";
+import { LangButton } from "../../components/Tools";
 
-const fields = [["full_name", "পূর্ণ নাম"], ["phone", "মোবাইল"], ["district", "জেলা"],
-  ["address", "ঠিকানা"], ["profession", "পেশা"], ["education", "শিক্ষাগত যোগ্যতা"]];
-const tabs = [["card", "পরিচয়পত্র"], ["profile", "প্রোফাইল"], ["ref", "রেফারেল"]];
+const menu = [["home", "🏠", "ড্যাশবোর্ড", "Dashboard"], ["card", "🪪", "পরিচয়পত্র", "ID card"],
+  ["profile", "👤", "প্রোফাইল", "Profile"], ["ref", "🤝", "রেফারেল ও শেয়ার", "Referral & share"],
+  ["settings", "⚙️", "সেটিংস", "Settings"]];
+const fields = [["full_name", "পূর্ণ নাম", "Full name"], ["phone", "মোবাইল", "Mobile"], ["district", "জেলা", "District"],
+  ["address", "ঠিকানা", "Address"], ["profession", "পেশা", "Profession"], ["education", "শিক্ষাগত যোগ্যতা", "Education"]];
 
 export default function Dashboard() {
   const [p, setP] = useState(null);
-  const [tab, setTab] = useState("card");
+  const [tab, setTab] = useState("home");
   const [count, setCount] = useState("…");
+  const [dark, setDark] = useState(false);
   const [msg, setMsg] = useState("লোড হচ্ছে...");
 
   useEffect(() => {
+    try { setDark(localStorage.getItem("dark") === "1"); } catch {}
     (async () => {
       const { data } = await supabase.auth.getSession();
       if (!data.session) return window.location.replace("/login");
@@ -25,71 +31,131 @@ export default function Dashboard() {
     })();
   }, []);
 
-  async function save(e) {
-    e.preventDefault();
-    const values = Object.fromEntries(new FormData(e.target));
-    setMsg("সেভ হচ্ছে...");
-    const res = await supabase.from("profiles").update(values).eq("id", p.id).select().single();
-    if (res.error) return setMsg("সেভ হয়নি: " + res.error.message);
-    setP(res.data);
-    setMsg("সেভ হয়েছে ✓");
-  }
+  const go = (k) => { setTab(k); setMsg(""); };
   async function logout() {
     await supabase.auth.signOut();
     window.location.href = "/";
   }
+  async function save(e) {
+    e.preventDefault();
+    const res = await supabase.from("profiles").update(Object.fromEntries(new FormData(e.target))).eq("id", p.id).select().single();
+    if (res.error) return setMsg("সেভ হয়নি: " + res.error.message);
+    setP(res.data);
+    setMsg("সেভ হয়েছে ✓");
+  }
+  async function changePassword(e) {
+    e.preventDefault();
+    const form = e.target;
+    const { password, again } = Object.fromEntries(new FormData(form));
+    if (password !== again) return setMsg("দুটি পাসওয়ার্ড মেলেনি।");
+    const { error } = await supabase.auth.updateUser({ password });
+    if (error) return setMsg("বদলানো যায়নি: " + error.message);
+    form.reset();
+    setMsg("পাসওয়ার্ড বদলেছে ✓");
+  }
+  function toggleDark() {
+    setDark(!dark);
+    try { localStorage.setItem("dark", dark ? "0" : "1"); } catch {}
+  }
 
   if (!p) return <main><p>{msg}</p><button onClick={logout}>লগআউট</button></main>;
   const id = "KQ-" + String(p.member_no).padStart(4, "0");
-  const link = `${window.location.origin}/register`;
+  const done = Math.round((fields.filter(([k]) => p[k]).length / fields.length) * 100);
+  const joined = new Date(p.created_at).toLocaleDateString("bn-BD");
+  const invite = `খাদেমুল কুরআনে যুক্ত হোন। রেফারেল কোড: ${id}`;
+
+  async function share() {
+    const url = `${window.location.origin}/register?ref=${id}`;
+    try {
+      if (navigator.share) await navigator.share({ text: invite, url });
+      else { await navigator.clipboard.writeText(`${invite}\n${url}`); setMsg("কপি হয়েছে ✓"); }
+    } catch {}
+  }
 
   return (
-    <main>
-      <h2>স্বাগতম, {p.full_name}</h2>
-      <div className="tabs">
-        {tabs.map(([k, label]) => (
-          <button key={k} className={tab === k ? "" : "off"} onClick={() => { setTab(k); setMsg(""); }}>{label}</button>
+    <div className={dark ? "dash dark" : "dash"}>
+      <aside>
+        {menu.map(([k, icon, bn, en]) => (
+          <button key={k} className={tab === k ? "on" : ""} onClick={() => go(k)}>{icon} <T bn={bn} en={en} /></button>
         ))}
-      </div>
+        <a href="/donate">💚 <T bn="অনুদান" en="Donate" /></a>
+        <button onClick={logout}>🚪 <T bn="লগআউট" en="Log out" /></button>
+      </aside>
 
-      {tab === "card" && (
-        <>
-          <div className="idcard">
-            <div className="idhead"><img src="/logo.svg" alt="" width="40" height="40" /><strong>খাদেমুল কুরআন</strong></div>
-            <h3>{p.full_name}</h3>
-            <p>সদস্য আইডি: <strong>{id}</strong><br />মোবাইল: {p.phone}<br />জেলা: {p.district}<br />
-              যোগদান: {new Date(p.created_at).toLocaleDateString("bn-BD")}</p>
-            <small>গভঃ রেজিঃ নং CRA-31533</small>
+      <div className="panel">
+        <h2><T bn="স্বাগতম," en="Welcome," /> {p.full_name}</h2>
+
+        {tab === "home" && (
+          <>
+            <div className="stats">
+              <div className="s1"><b>{id}</b><T bn="সদস্য আইডি" en="Member ID" /></div>
+              <div className="s2"><b>{count}</b><T bn="আপনার রেফারেল" en="Your referrals" /></div>
+              <div className="s3"><b>{done}%</b><T bn="প্রোফাইল সম্পূর্ণ" en="Profile complete" /></div>
+              <div className="s4"><b>{joined}</b><T bn="যোগদানের তারিখ" en="Joined" /></div>
+            </div>
+            <div className="box">
+              <h3><T bn="দ্রুত কাজ" en="Quick actions" /></h3>
+              <p className="row">
+                <button onClick={() => go("card")}><T bn="পরিচয়পত্র দেখুন" en="View ID card" /></button>
+                <button onClick={() => go("profile")}><T bn="প্রোফাইল পূরণ করুন" en="Complete profile" /></button>
+                <button onClick={share}><T bn="শেয়ার করুন" en="Share" /></button>
+              </p>
+            </div>
+          </>
+        )}
+
+        {tab === "card" && (
+          <>
+            <div className="idcard">
+              <div className="idhead"><img src="/logo.svg" alt="" width="40" height="40" /><strong>খাদেমুল কুরআন</strong></div>
+              <h3>{p.full_name}</h3>
+              <p>সদস্য আইডি: <strong>{id}</strong><br />মোবাইল: {p.phone}<br />জেলা: {p.district}<br />যোগদান: {joined}</p>
+              <small>গভঃ রেজিঃ নং CRA-31533</small>
+            </div>
+            <button onClick={() => window.print()}><T bn="প্রিন্ট / PDF" en="Print / PDF" /></button>
+          </>
+        )}
+
+        {tab === "profile" && (
+          <form className="box" onSubmit={save}>
+            {fields.map(([k, bn, en]) => (
+              <label key={k}><T bn={bn} en={en} /><input name={k} defaultValue={p[k] || ""} required={k === "full_name" || k === "phone"} /></label>
+            ))}
+            <button><T bn="সেভ করুন" en="Save" /></button>
+          </form>
+        )}
+
+        {tab === "ref" && (
+          <div className="box">
+            <p><T bn="রেফারেল কোড" en="Referral code" />: <strong>{id}</strong></p>
+            <p><T bn="আপনার মাধ্যমে যুক্ত" en="Joined through you" />: <strong>{count}</strong></p>
+            <p className="row">
+              <button onClick={share}><T bn="শেয়ার করুন" en="Share" /></button>
+              <a className="btn" href={`https://wa.me/?text=${encodeURIComponent(`${invite} https://khademulquranbd.com/register?ref=${id}`)}`}>WhatsApp</a>
+              <a className="btn" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://khademulquranbd.com/register?ref=${id}`)}`}>Facebook</a>
+            </p>
           </div>
-          <button onClick={() => window.print()}>প্রিন্ট / PDF সেভ</button>
-        </>
-      )}
+        )}
 
-      {tab === "profile" && (
-        <form onSubmit={save}>
-          {fields.map(([name, label]) => (
-            <label key={name}>{label}<input name={name} defaultValue={p[name] || ""} required={name === "full_name" || name === "phone"} /></label>
-          ))}
-          <button>সেভ করুন</button>
-        </form>
-      )}
-
-      {tab === "ref" && (
-        <>
-          <p>আপনার রেফারেল কোড: <strong>{id}</strong></p>
-          <p>আপনার মাধ্যমে যুক্ত হয়েছেন: <strong>{count}</strong> জন</p>
-          <button onClick={async () => {
-            try {
-              await navigator.clipboard.writeText(`খাদেমুল কুরআনে যুক্ত হোন: ${link}\nরেফারেল কোড: ${id}`);
-              setMsg("কপি হয়েছে ✓");
-            } catch { setMsg("কপি করা যায়নি, কোডটি হাতে লিখে নিন।"); }
-          }}>আমন্ত্রণ কপি করুন</button>
-        </>
-      )}
-
-      <p role="status">{msg}</p>
-      <p><a href="/donate">অনুদান দিন</a></p>
-      <button className="off" onClick={logout}>লগআউট</button>
-    </main>
+        {tab === "settings" && (
+          <>
+            <div className="box">
+              <h3><T bn="ভাষা ও রং" en="Language & theme" /></h3>
+              <p className="row">
+                <LangButton />
+                <button onClick={toggleDark}>{dark ? "☀️ Light" : "🌙 Dark"}</button>
+              </p>
+            </div>
+            <form className="box" onSubmit={changePassword}>
+              <h3><T bn="পাসওয়ার্ড বদলান" en="Change password" /></h3>
+              <label><T bn="নতুন পাসওয়ার্ড" en="New password" /><input name="password" type="password" minLength={8} required /></label>
+              <label><T bn="আবার লিখুন" en="Repeat it" /><input name="again" type="password" minLength={8} required /></label>
+              <button><T bn="বদলান" en="Change" /></button>
+            </form>
+          </>
+        )}
+        <p role="status">{msg}</p>
+      </div>
+    </div>
   );
 }
