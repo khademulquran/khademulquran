@@ -1,13 +1,13 @@
 "use client";
 import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
+import PasswordInput from "../../components/PasswordInput";
 import { districts } from "../../lib/districts";
 import { bnError } from "../../lib/errors";
 
 export default function Register() {
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
-  const [show, setShow] = useState(false);
   const [ref, setRef] = useState("");
   useEffect(() => setRef(new URLSearchParams(window.location.search).get("ref") || ""), []);
 
@@ -36,8 +36,7 @@ export default function Register() {
         </label>
         <label>রেফারেল কোড (ঐচ্ছিক)<input name="referred_by" value={ref} onChange={(e) => setRef(e.target.value)} placeholder="KQ-0001" /></label>
         <label>ইমেইল<input name="email" type="email" autoComplete="email" required /></label>
-        <label>পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)<input name="password" type={show ? "text" : "password"} autoComplete="new-password" minLength={8} required /></label>
-        <label className="check"><input type="checkbox" checked={show} onChange={() => setShow(!show)} /> পাসওয়ার্ড দেখুন</label>
+        <label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)<PasswordInput name="password" autoComplete="new-password" minLength={6} required/></label>
         <button disabled={busy}>নিবন্ধন করুন</button>
       </form>
       <p role="status">{msg}</p>
