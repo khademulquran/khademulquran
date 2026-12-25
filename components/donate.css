@@ -1,0 +1,16 @@
+.give { max-width: 62rem; margin: 0 auto; }
+.give h2 { margin: 2rem 0 1rem; font-size: 1.35rem; }
+.give-hero { background: linear-gradient(135deg, #141a5e, #1c2493 55%, #0b7a5c); color: #fff; border-radius: 1.2rem; padding: 2.5rem 1.5rem; text-align: center; border-bottom: 6px solid #c8901c; }
+.give-hero h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); }
+.causes { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.2rem; }
+.causes span { background: rgba(255,255,255,.16); border-radius: 2rem; padding: .35rem 1rem; }
+.give-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+.give-card { display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; background: #fff; color: #1d2033; border: 1px solid #e1e4f0; border-top: 6px solid var(--c); border-radius: 1rem; padding: 1.3rem; box-shadow: 0 6px 18px rgba(28,36,147,.09); overflow-wrap: anywhere; }
+.give-card strong { color: var(--c); font-size: 1.15rem; }
+.give-card b { font-size: 1.45rem; }
+.give-card button { background: var(--c); border-color: var(--c); color: #fff; margin-top: auto; }
+.bkash { --c: #c2105f; }
+.nagad { --c: #c4540a; }
+.rocket { --c: #7a2a8c; }
+.bank { --c: #1c2493; }
+.give-note { margin-top: 1.5rem; padding: 1rem; border: 1px dashed #c8901c; border-radius: .8rem; }
