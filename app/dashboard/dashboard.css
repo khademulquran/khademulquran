@@ -43,3 +43,9 @@ body:has(.kq-load) > .bar, body:has(.kq-load) > .social, body:has(.kq-load) > fo
   .kq .top a { display: none; }
   .kq .panel { padding: 1rem; }
 }
+.kq .scroll { overflow-x: auto; margin-top: 1rem; }
+.kq table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+.kq th, .kq td { text-align: left; padding: .6rem; border-bottom: 1px solid var(--line); }
+.kq td button { margin-right: .3rem; }
+.kq .row input { width: auto; flex: 1; }
+.kq select { font: inherit; padding: .5rem; border-radius: .4rem; }
