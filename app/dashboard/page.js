@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
 import T from "../../components/T";
 import { LangButton } from "../../components/Tools";
+import DonateBox from "../../components/DonateBox";
 import "./dashboard.css";
 
 const menu = [["home", "🏠", "ড্যাশবোর্ড", "Dashboard"], ["card", "🪪", "পরিচয়পত্র", "ID card"],
@@ -93,7 +94,7 @@ export default function Dashboard() {
         {menu.map(([k, icon, bn, en]) => (
           <button key={k} className={tab === k ? "on" : ""} onClick={() => go(k)}>{icon} <T bn={bn} en={en} /></button>
         ))}
-        <a href="/donate">💚 <T bn="অনুদান" en="Donate" /></a>
+        <button className={tab === "donate" ? "on" : ""} onClick={() => go("donate")}>💚 <T bn="অনুদান" en="Donate" /></button>
         <button onClick={logout}>🚪 <T bn="লগআউট" en="Log out" /></button>
       </aside>
 
@@ -192,6 +193,7 @@ export default function Dashboard() {
             </form>
           </>
         )}
+        {tab === "donate" && <DonateBox />}
         <p role="status">{msg}</p>
         </div>
       </div>
