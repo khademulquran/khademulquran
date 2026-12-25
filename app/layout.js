@@ -49,8 +49,8 @@ export default function RootLayout({ children }) {
 
           <Menu>
             <nav>
-              <a href="/about">
-                <T bn="আমাদের সম্পর্কে" en="About us" />
+              <a href="/">
+                <T bn="হোম" en="Home" />
               </a>
 
               <a href="/#work">
@@ -136,6 +136,8 @@ export default function RootLayout({ children }) {
               />
             </p>
 
+            <p><a href={`mailto:${site.email}`}>✉️ {site.email}</a></p>
+
             {site.phones.map((n) => (
               <p key={n}>
                 <a href={"tel:" + String(n).replace("-", "")}>
@@ -167,15 +169,6 @@ export default function RootLayout({ children }) {
                 <T
                   bn="অনুদান"
                   en="Donate"
-                />
-              </a>
-            </p>
-
-            <p>
-              <a href={site.news}>
-                <T
-                  bn="রাজদর্পণ"
-                  en="Rajdarpon News"
                 />
               </a>
             </p>
