@@ -1,3 +1,5 @@
+export const metadata = { title: "আমাদের সম্পর্কে", description: "খাদেমুল কুরআনের লক্ষ্য, উদ্দেশ্য, প্রতিষ্ঠাতা ও যুক্ত হওয়ার নিয়ম।" };
+
 import T from "../../components/T";
 
 const roles = [
