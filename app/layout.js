@@ -1,4 +1,3 @@
-
 import "./globals.css";
 import { site } from "../lib/site";
 import T from "../components/T";
@@ -10,7 +9,9 @@ import {
 } from "../components/Tools";
 
 export const metadata = {
-  title: String(site.name) + " | " + String(site.motto),
+  metadataBase: new URL("https://khademulquranbd.com"),
+  title: { default: `${site.name} | ${site.motto}`, template: `%s | ${site.name}` },
+  openGraph: { siteName: site.name, locale: "bn_BD", type: "website", title: `${site.name} | ${site.motto}`, description: site.about },
   description: site.about,
   icons: {
     icon: "/logo.svg",
