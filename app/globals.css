@@ -57,3 +57,29 @@ button.off { background: transparent; color: var(--navy); }
   .idcard, .idcard * { visibility: visible; }
   .idcard { position: absolute; top: 1cm; left: 1cm; }
 }
+.dash { display: grid; grid-template-columns: 15rem 1fr; min-height: 80vh; background: var(--soft); color: var(--ink); }
+.dash.dark { --bg: #171a2b; --soft: #0f1120; --ink: #e9eaf5; --line: #2c3050; }
+.dash aside { background: var(--bg); border-right: 1px solid var(--line); padding: 1rem; display: flex; flex-direction: column; gap: .3rem; }
+.dash aside button, .dash aside a { background: none; color: var(--ink); border: 0; text-align: left; text-decoration: none; padding: .7rem .8rem; border-radius: .6rem; font: inherit; white-space: nowrap; }
+.dash aside .on { background: var(--navy); color: #fff; }
+.panel { padding: 2rem 4vw; min-width: 0; }
+.dark h2, .dark .idhead { color: #aeb4ff; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; }
+.stats > div { color: #fff; border-radius: 1rem; padding: 1.2rem; }
+.stats b { display: block; font-size: 1.6rem; }
+.s1 { background: linear-gradient(135deg, #1c2493, #4750d6); }
+.s2 { background: linear-gradient(135deg, #0b7a5c, #1aa67c); }
+.s3 { background: linear-gradient(135deg, #6b2fb3, #9b55d9); }
+.s4 { background: linear-gradient(135deg, #8a5a00, #b8800f); }
+.box { background: var(--bg); border: 1px solid var(--line); border-radius: 1rem; padding: 1.4rem; margin-top: 1rem; max-width: 40rem; }
+.dash input { background: var(--bg); color: var(--ink); }
+.dash .idcard { background: #fff; color: #1d2033; }
+.dash .idcard .idhead { color: #1c2493; }
+.row { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; }
+.dark button.small, .dark .box .btn { color: #fff; border-color: #aeb4ff; }
+body:has(.dash) footer, body:has(.dash) .social { display: none; }
+@media (max-width: 760px) {
+  .dash { display: block; }
+  .dash aside { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .panel { padding: 1.2rem 5vw; }
+}
