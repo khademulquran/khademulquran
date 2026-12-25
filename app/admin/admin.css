@@ -1,0 +1,16 @@
+.kq.adm .box { max-width: none; }
+.kq.adm form.box { max-width: 40rem; }
+.kq.adm .stats > button { text-align: left; border: 0; border-radius: 1rem; color: #fff; font: inherit; padding: 1.2rem; }
+.kq.adm td button { margin: .1rem; }
+.kq.adm td input, .kq.adm th input { width: 1.1rem; height: 1.1rem; }
+.badge { display: inline-block; padding: .1rem .7rem; border-radius: 2rem; font-size: .85rem; color: #fff; }
+.badge.approved { background: #0b7a5c; }
+.badge.pending { background: #8a5a00; }
+.badge.rejected { background: #a32638; }
+.legend { text-align: center; margin-top: .8rem; }
+.hbar { display: grid; grid-template-columns: 7rem 1fr 2rem; gap: .6rem; align-items: center; margin-top: .7rem; }
+.hbar i { height: .7rem; background: var(--line); border-radius: 1rem; overflow: hidden; }
+.hbar em { display: block; height: 100%; background: linear-gradient(90deg, #1c2493, #1aa67c); }
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: grid; place-items: center; padding: 1rem; z-index: 30; }
+.modal .box { width: min(32rem, 100%); max-height: 90vh; overflow-y: auto; margin: 0; }
+@media print { .kq.adm aside, .kq.adm .top { display: none; } .kq.adm { display: block; } }
