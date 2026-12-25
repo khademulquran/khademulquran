@@ -1,6 +1,7 @@
 import "./globals.css";
 import { site } from "../lib/site";
 import T from "../components/T";
+import AuthLinks from "../components/AuthLinks";
 import { LangButton, ShareButton, Menu } from "../components/Tools";
 
 export const metadata = {
@@ -32,8 +33,7 @@ export default function RootLayout({ children }) {
           </nav>
           <div className="actions">
             <LangButton />
-            <a href="/login"><T bn="লগইন" en="Log in" /></a>
-            <a href="/register" className="btn"><T bn="সদস্য হোন" en="Join" /></a>
+            <AuthLinks />
           </div>
           </Menu>
         </header>
