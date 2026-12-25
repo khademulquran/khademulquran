@@ -1,12 +1,12 @@
 "use client";
 import { useState } from "react";
 import { supabase } from "../../lib/supabase";
+import PasswordInput from "../../components/PasswordInput";
 import { bnError } from "../../lib/errors";
 
 export default function Login() {
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
-  const [show, setShow] = useState(false);
 
   async function submit(e) {
     e.preventDefault();
@@ -24,8 +24,7 @@ export default function Login() {
       <h2>সদস্য লগইন</h2>
       <form onSubmit={submit}>
         <label>ইমেইল<input name="email" type="email" autoComplete="email" required /></label>
-        <label>পাসওয়ার্ড<input name="password" type={show ? "text" : "password"} autoComplete="current-password" required /></label>
-        <label className="check"><input type="checkbox" checked={show} onChange={() => setShow(!show)} /> পাসওয়ার্ড দেখুন</label>
+        <label>পাসওয়ার্ড<PasswordInput name="password" autoComplete="current-password" required/></label>
         <button disabled={busy}>লগইন</button>
       </form>
       <p role="status">{msg}</p>
