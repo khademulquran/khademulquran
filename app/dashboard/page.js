@@ -19,6 +19,7 @@ export default function Dashboard() {
   const [dark, setDark] = useState(false);
   const [open, setOpen] = useState(false);
   const [months, setMonths] = useState([]);
+  const [notices, setNotices] = useState([]);
   const [msg, setMsg] = useState("লোড হচ্ছে...");
 
   useEffect(() => {
@@ -30,6 +31,8 @@ export default function Dashboard() {
       if (res.error) return setMsg("প্রোফাইল পাওয়া যায়নি: " + res.error.message);
       setP(res.data);
       setMsg("");
+      const n = await supabase.from("notices").select("*").order("id", { ascending: false }).limit(5);
+      setNotices(n.data || []);
       const r = await supabase.rpc("my_referral_count");
       setCount(r.error ? "—" : r.data);
       const m = await supabase.rpc("my_referral_months");
@@ -112,6 +115,10 @@ export default function Dashboard() {
 
         {tab === "home" && (
           <>
+            {p.status !== "approved" && (
+              <p className="box">⏳ {p.status === "rejected" ? "আপনার আবেদন অনুমোদিত হয়নি। অফিসে যোগাযোগ করুন।" : "আপনার সদস্যপদ অনুমোদনের অপেক্ষায় আছে।"}</p>
+            )}
+            {notices.map((n) => <p className="box" key={n.id}>📢 {n.body}</p>)}
             <div className="stats">
               <div className="s1"><b>{id}</b><T bn="সদস্য আইডি" en="Member ID" /></div>
               <div className="s2"><b>{count}</b><T bn="আপনার রেফারেল" en="Your referrals" /></div>
@@ -143,7 +150,9 @@ export default function Dashboard() {
           </>
         )}
 
-        {tab === "card" && (
+        {tab === "card" && p.status !== "approved" && <p className="box">অনুমোদনের পর পরিচয়পত্র পাওয়া যাবে।</p>}
+
+        {tab === "card" && p.status === "approved" && (
           <>
             <div className="idcard">
               <div className="idhead"><img src="/logo.svg" alt="" width="40" height="40" /><strong>খাদেমুল কুরআন</strong></div>
