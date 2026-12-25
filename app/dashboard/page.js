@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
+import PasswordInput from "../../components/PasswordInput";
 import T from "../../components/T";
 import { LangButton } from "../../components/Tools";
 import DonateBox from "../../components/DonateBox";
@@ -196,8 +197,8 @@ export default function Dashboard() {
             </div>
             <form className="box" onSubmit={changePassword}>
               <h3><T bn="পাসওয়ার্ড বদলান" en="Change password" /></h3>
-              <label><T bn="নতুন পাসওয়ার্ড" en="New password" /><input name="password" type="password" minLength={8} required /></label>
-              <label><T bn="আবার লিখুন" en="Repeat it" /><input name="again" type="password" minLength={8} required /></label>
+              <label><T bn="নতুন পাসওয়ার্ড" en="New password" /><PasswordInput name="password" minLength={6} required/></label>
+              <label><T bn="আবার লিখুন" en="Repeat it" /><PasswordInput name="again" minLength={6} required/></label>
               <button><T bn="বদলান" en="Change" /></button>
             </form>
           </>
