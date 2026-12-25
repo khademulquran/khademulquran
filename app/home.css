@@ -1,0 +1,18 @@
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.4rem; margin-top: 1.2rem; align-items: start; }
+.cards details { --c: #1c2493; border-radius: 1.2rem; background: color-mix(in srgb, var(--c) 9%, #fff); border: 2px solid color-mix(in srgb, var(--c) 25%, #fff); transition: transform .2s, box-shadow .2s, background-color .2s; overflow: hidden; }
+.cards details:hover { transform: translateY(-5px); box-shadow: 0 14px 30px color-mix(in srgb, var(--c) 25%, transparent); }
+.cards summary { list-style: none; cursor: pointer; padding: 1.8rem 1.6rem; }
+.cards summary::-webkit-details-marker { display: none; }
+.cards summary::after { content: "+"; display: block; text-align: right; font-size: 1.8rem; line-height: 1; color: var(--c); }
+.cards h3 { color: var(--c); font-size: 1.3rem; margin: .8rem 0 .4rem; }
+.cards .icon { display: grid; place-items: center; width: 3.6rem; height: 3.6rem; border-radius: 1rem; background: var(--c); font-size: 1.8rem; }
+.cards .more { display: grid; gap: .7rem; padding: 0 1.6rem 1.6rem; }
+.cards details[open] { background: var(--c); border-color: var(--c); color: #fff; }
+.cards details[open] h3, .cards details[open] a, .cards details[open] summary::after { color: #fff; }
+.cards details[open] summary::after { content: "−"; }
+.cards details[open] .icon { background: #fff; }
+.cards .c1 { --c: #1c2493; }
+.cards .c2 { --c: #0b7a5c; }
+.cards .c3 { --c: #7a2a8c; }
+.cards .c4 { --c: #a84a08; }
+@media (prefers-reduced-motion: reduce) { .cards details { transition: none; } .cards details:hover { transform: none; } }
