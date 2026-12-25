@@ -1,4 +1,4 @@
-```jsx
+
 import "./globals.css";
 import { site } from "../lib/site";
 import T from "../components/T";
@@ -184,4 +184,3 @@ export default function RootLayout({ children }) {
     </html>
   );
 }
-```
