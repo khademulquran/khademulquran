@@ -1,3 +1,5 @@
+export const metadata = { title: "ব্লগ", description: "খাদেমুল কুরআনের লেখা ও কার্যক্রমের খবর।" };
+
 import { posts } from "../../lib/posts";
 
 export default function Blog() {
