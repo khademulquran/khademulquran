@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
+import PasswordInput from "../../components/PasswordInput";
 import "../dashboard/dashboard.css";
 import "./admin.css";
 
@@ -88,7 +89,7 @@ export default function Admin() {
       {state === "login" && (
         <form onSubmit={login}>
           <label>ইমেইল<input name="email" type="email" required /></label>
-          <label>পাসওয়ার্ড<input name="password" type="password" required /></label>
+          <label>পাসওয়ার্ড<PasswordInput name="password" required/></label>
           <button>অ্যাডমিন লগইন</button>
         </form>
       )}
@@ -247,7 +248,7 @@ export default function Admin() {
           {tab === "settings" && (
             <form className="box" onSubmit={changePassword}>
               <h3>পাসওয়ার্ড বদলান</h3>
-              <label>নতুন পাসওয়ার্ড<input name="password" type="password" minLength={10} required /></label>
+              <label>নতুন পাসওয়ার্ড<PasswordInput name="password" minLength={10} required/></label>
               <button>বদলান</button>
             </form>
           )}
