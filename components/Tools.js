@@ -1,17 +1,15 @@
 "use client";
 import { useEffect, useState } from "react";
+import { setLang, useLang } from "./T";
 
 export function LangButton() {
-  const set = (l) => {
-    document.documentElement.dataset.lang = l;
-    try { localStorage.setItem("lang", l); } catch {}
-  };
+  const lang = useLang();
   useEffect(() => {
-    try { if (localStorage.getItem("lang") === "en") set("en"); } catch {}
+    try { if (localStorage.getItem("lang") === "en") setLang("en"); } catch {}
   }, []);
   return (
-    <button className="small" onClick={() => set(document.documentElement.dataset.lang === "en" ? "bn" : "en")}>
-      <span className="bn">English</span><span className="en">বাংলা</span>
+    <button className="small" onClick={() => setLang(lang === "en" ? "bn" : "en")}>
+      {lang === "en" ? "বাংলা" : "English"}
     </button>
   );
 }
