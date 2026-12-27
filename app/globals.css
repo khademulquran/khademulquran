@@ -63,3 +63,12 @@ button:disabled { opacity: .6; cursor: wait; }
 .wa { position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); width: 3.5rem; height: 3.5rem; border-radius: 50%; display: grid; place-items: center; background: #15803d; color: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.3); z-index: 9; }
 body:has(.kq, .kq-load) > .wa { display: none; }
 @media print { .wa { display: none; } }
+.lang { font: inherit; font-weight: 600; color: var(--navy); background: #fff; border: 2px solid var(--navy); border-radius: .4rem; padding: .35rem .5rem; cursor: pointer; }
+html[lang="ar"] body { font-family: "Noto Sans Arabic", "Hind Siliguri", sans-serif; }
+[dir="rtl"] a[href^="tel:"], [dir="rtl"] .give-card b { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] ul, [dir="rtl"] ol { padding-left: 0; padding-inline-start: 1.2rem; }
+[dir="rtl"] .menu { margin-left: 0; margin-inline-start: 2rem; }
+[dir="rtl"] .a-roles { padding: 0; }
+[dir="rtl"] .a-roles li { border-left-width: 1px; border-right: 5px solid var(--navy); }
+[dir="rtl"] dialog .close { float: left; }
+@media (max-width: 1050px) { [dir="rtl"] .menu { margin: 0; } .menu .lang { width: 100%; text-align: center; padding: .7rem; } }
