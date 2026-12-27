@@ -4,7 +4,7 @@ import T from "./T";
 import "./donate.css";
 
 const wallet = "01758-681888";
-const causes = [["🩺", "চিকিৎসা", "Treatment"], ["📚", "শিক্ষা", "Education"], ["🧓", "প্রবীণ সেবা", "Elderly care"], ["🍚", "খাদ্য ও বস্ত্র", "Food & clothing"]];
+const causes = [["চিকিৎসা", "Treatment"], ["শিক্ষা", "Education"], ["প্রবীণ সেবা", "Elderly care"], ["খাদ্য ও বস্ত্র", "Food & clothing"]];
 const wallets = [["bkash", "বিকাশ", "bKash"], ["nagad", "নগদ", "Nagad"], ["rocket", "রকেট", "Rocket"]];
 const banks = [
   ["Premier Bank", "Barishal Branch", "KHADEMUL QURAN COMPLEX", "0011200000041"],
@@ -24,10 +24,10 @@ export default function DonateBox() {
   return (
     <div className="give">
       <div className="give-hero">
-        <h1><T bn="আপনার দান, কারও মুখে হাসি" en="Your gift brings a smile" /></h1>
+        <h2><T bn="আপনার দান, কারও মুখে হাসি" en="Your gift brings a smile" /></h2>
         <p><T bn="আপনার সহযোগিতা মানুষের শিক্ষা, চিকিৎসা ও প্রয়োজনে কাজে লাগবে।" en="Your support helps with education, treatment and urgent needs." /></p>
         <div className="causes">
-          {causes.map(([i, bn, en]) => <span key={en}>{i} <T bn={bn} en={en} /></span>)}
+          {causes.map(([bn, en]) => <span key={en}><T bn={bn} en={en} /></span>)}
         </div>
       </div>
 
@@ -46,7 +46,7 @@ export default function DonateBox() {
       <div className="give-grid">
         {banks.map(([bank, branch, name, no]) => (
           <div key={no} className="give-card bank" lang="en">
-            <strong>🏦 {bank}</strong>
+            <strong>{bank}</strong>
             <small>{branch}</small>
             <small>A/C Name: {name}</small>
             <b>{no}</b>
@@ -54,7 +54,7 @@ export default function DonateBox() {
           </div>
         ))}
       </div>
-      <p className="give-note">🧾 <T bn="টাকা পাঠানোর পর ট্রানজেকশন আইডি 01758-681888 নম্বরে মেসেজ করে রসিদ নিন।" en="After sending, message the transaction ID to 01758-681888 to get a receipt." /> ✉️ <a href="mailto:khademulquran18@gmail.com">khademulquran18@gmail.com</a></p>
+      <p className="give-note"><T bn="টাকা পাঠানোর পর ট্রানজেকশন আইডি 01758-681888 নম্বরে মেসেজ করে রসিদ নিন।" en="After sending, message the transaction ID to 01758-681888 to get a receipt." /> <a href="mailto:khademulquran18@gmail.com">khademulquran18@gmail.com</a></p>
     </div>
   );
 }
