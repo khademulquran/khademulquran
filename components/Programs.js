@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import T, { useLang } from "./T";
+import T from "./T";
 import Icon from "./Icon";
 import { whatsapp } from "../lib/content";
 
@@ -8,7 +8,6 @@ import { whatsapp } from "../lib/content";
 export default function Programs({ items }) {
   const box = useRef(null);
   const [item, setItem] = useState(null);
-  const en = useLang() === "en";
 
   function open(x) {
     setItem(x);
@@ -33,8 +32,8 @@ export default function Programs({ items }) {
             )}
             <div className="body">
               <span className="ic"><Icon name={x.icon} /></span>
-              <h3>{en ? x.en : x.bn}</h3>
-              <p>{en ? x.den : x.dbn}</p>
+              <h3><T bn={x.bn} en={x.en} /></h3>
+              <p><T bn={x.dbn} en={x.den} /></p>
               <button onClick={() => open(x)}><T bn="বিস্তারিত দেখুন" en="View details" /></button>
             </div>
           </article>
@@ -45,8 +44,8 @@ export default function Programs({ items }) {
         {item && (
           <div key={item.key}>
             <button className="close" aria-label="Close" onClick={() => box.current.close()}>✕</button>
-            <h3>{en ? item.en : item.bn}</h3>
-            <p>{en ? item.den : item.dbn}</p>
+            <h3><T bn={item.bn} en={item.en} /></h3>
+            <p><T bn={item.dbn} en={item.den} /></p>
             <dl>
               <dt><T bn="মেয়াদ" en="Duration" /></dt><dd><T bn="যোগাযোগ করে জেনে নিন" en="Ask us" /></dd>
               <dt><T bn="যোগ্যতা" en="Eligibility" /></dt><dd><T bn="যোগাযোগ করে জেনে নিন" en="Ask us" /></dd>
