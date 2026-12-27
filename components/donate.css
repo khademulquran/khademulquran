@@ -14,3 +14,4 @@
 .rocket { --c: #7a2a8c; }
 .bank { --c: #065f46; }
 .give-note { margin-top: 1.5rem; padding: 1rem; border: 1px dashed #d97706; border-radius: .8rem; }
+.give .give-hero h2 { color: #fff; margin: 0 0 .6rem; font-size: clamp(1.6rem, 5vw, 2.4rem); }
