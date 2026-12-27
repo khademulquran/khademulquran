@@ -1,7 +1,7 @@
-:root { --navy: #1c2493; --gold: #c8901c; --bg: #fff; --soft: #f4f6fc; --ink: #1d2033; --line: #e1e4f0; }
+:root { --navy: #065f46; --gold: #d97706; --bg: #fff; --soft: #f9fafb; --ink: #1e293b; --line: #e5e7eb; }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--ink); font: 1.05rem/1.7 "Hind Siliguri", sans-serif; }
+body { background: var(--bg); color: var(--ink); font: 1.05rem/1.75 Inter, "Hind Siliguri", sans-serif; }
 a { color: var(--navy); }
 h1, h2, h3 { line-height: 1.35; }
 .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; padding: .7rem 5vw; background: var(--bg); border-bottom: 1px solid var(--line); }
@@ -58,3 +58,8 @@ ul { padding-left: 1.2rem; }
 .auth .check input { width: auto; }
 button:disabled { opacity: .6; cursor: wait; }
 @media print { .bar, .social, footer { display: none; } }
+.btn.gold { background: #d97706; border-color: #d97706; color: #1e293b; }
+.bar .btn { background: #d97706; border-color: #d97706; color: #1e293b; }
+.wa { position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); width: 3.5rem; height: 3.5rem; border-radius: 50%; display: grid; place-items: center; background: #15803d; color: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.3); z-index: 9; }
+body:has(.kq, .kq-load) > .wa { display: none; }
+@media print { .wa { display: none; } }
