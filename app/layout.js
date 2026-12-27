@@ -1,6 +1,8 @@
 import "./globals.css";
 import { site } from "../lib/site";
 import T from "../components/T";
+import Icon from "../components/Icon";
+import { whatsapp } from "../lib/content";
 import AuthLinks from "../components/AuthLinks";
 import {
   LangButton,
@@ -27,7 +29,7 @@ export default function RootLayout({ children }) {
       <head>
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@400;600;700&display=swap"
         />
       </head>
 
@@ -83,97 +85,33 @@ export default function RootLayout({ children }) {
 
         {children}
 
-        <div className="social">
-          <h3>
-            <T
-              bn="আমাদের সাথে থাকুন"
-              en="Follow us"
-            />
-          </h3>
-
-          <p className="cta">
-            <a className="btn" href={site.facebook}>
-              Facebook
-            </a>
-
-            <a className="btn" href={site.youtube}>
-              YouTube
-            </a>
-
-            <a className="btn" href={site.tiktok}>
-              TikTok
-            </a>
-          </p>
-        </div>
-
         <footer>
           <div>
             <h3>{site.name}</h3>
-
-            <p>
-              <T
-                bn="গভঃ রেজিঃ নং"
-                en="Govt. Reg. No."
-              />{" "}
-              {site.reg}
-            </p>
-
+            <p><T bn="গভঃ রেজিঃ নং" en="Govt. Reg. No." /> {site.reg}</p>
             <ShareButton />
           </div>
-
           <div>
-            <h3>
-              <T
-                bn="যোগাযোগ"
-                en="Contact"
-              />
-            </h3>
-
-            <p>
-              <T
-                bn="৫১ এ, রিসোর্সফুল পল্টন সিটি, ঢাকা-১০০০"
-                en="51/A, Resourceful Paltan City, Dhaka-1000"
-              />
-            </p>
-
-            <p><a href={`mailto:${site.email}`}>✉️ {site.email}</a></p>
-
-            {site.phones.map((n) => (
-              <p key={n}>
-                <a href={"tel:" + String(n).replace("-", "")}>
-                  {n}
-                </a>
-              </p>
-            ))}
+            <h3><T bn="দ্রুত লিংক" en="Quick links" /></h3>
+            <p><a href="/about"><T bn="আমাদের সম্পর্কে" en="About us" /></a></p>
+            <p><a href="/#work"><T bn="কার্যক্রম" en="Our work" /></a></p>
+            <p><a href="/blog"><T bn="ব্লগ" en="Blog" /></a></p>
+            <p><a href="/donate"><T bn="অনুদান" en="Donate" /></a></p>
           </div>
-
           <div>
-            <h3>
-              <T
-                bn="লিংক"
-                en="Links"
-              />
-            </h3>
-
-            <p>
-              <a href="/about">
-                <T
-                  bn="আমাদের সম্পর্কে"
-                  en="About us"
-                />
-              </a>
-            </p>
-
-            <p>
-              <a href="/donate">
-                <T
-                  bn="অনুদান"
-                  en="Donate"
-                />
-              </a>
-            </p>
+            <h3><T bn="যোগাযোগ" en="Contact" /></h3>
+            <p><T bn="৫১ এ, রিসোর্সফুল পল্টন সিটি, ঢাকা-১০০০" en="51/A, Resourceful Paltan City, Dhaka-1000" /></p>
+            {site.phones.map((n) => <p key={n}><a href={"tel:" + n.replace("-", "")}>{n}</a></p>)}
+            <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+          </div>
+          <div>
+            <h3><T bn="সোশ্যাল মিডিয়া" en="Social media" /></h3>
+            <p><a href={site.facebook}>Facebook</a></p>
+            <p><a href={site.youtube}>YouTube</a></p>
+            <p><a href={site.tiktok}>TikTok</a></p>
           </div>
         </footer>
+        <a className="wa" href={`https://wa.me/${whatsapp}`} aria-label="WhatsApp"><Icon name="chat" size={28} /></a>
       </body>
     </html>
   );
