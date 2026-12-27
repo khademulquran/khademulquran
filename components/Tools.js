@@ -5,12 +5,17 @@ import { setLang, useLang } from "./T";
 export function LangButton() {
   const lang = useLang();
   useEffect(() => {
-    try { if (localStorage.getItem("lang") === "en") setLang("en"); } catch {}
+    try {
+      const saved = localStorage.getItem("lang");
+      if (saved === "en" || saved === "ar") setLang(saved);
+    } catch {}
   }, []);
   return (
-    <button className="small" onClick={() => setLang(lang === "en" ? "bn" : "en")}>
-      {lang === "en" ? "বাংলা" : "English"}
-    </button>
+    <select className="lang" aria-label="Language" value={lang} onChange={(e) => setLang(e.target.value)}>
+      <option value="bn">বাংলা</option>
+      <option value="en">English</option>
+      <option value="ar">العربية</option>
+    </select>
   );
 }
 
