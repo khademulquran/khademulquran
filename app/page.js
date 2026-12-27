@@ -30,8 +30,10 @@ export default function Home() {
       <section className="impact">
         <h2><T bn="আমাদের অর্জন" en="Our impact" /></h2>
         <div className="stats4">
-          {stats.map(([icon, n, bn, en]) => (
-            <div key={en}><Icon name={icon} /><b>{n}</b><T bn={bn} en={en} /></div>
+          {stats.map(([icon, n, bn, en], i) => (
+            <a key={en} className={`s${i}`} href={["#training", "#training", "#donate", "/register"][i % 4]}>
+              <span><Icon name={icon} size={32} /></span><b>{n}</b><T bn={bn} en={en} />
+            </a>
           ))}
         </div>
       </section>
