@@ -56,3 +56,5 @@ body:has(.kq-load) > .bar, body:has(.kq-load) > .social, body:has(.kq-load) > fo
   body:has(.idcard) .idcard, body:has(.idcard) .idcard * { visibility: visible; }
   .idcard { position: absolute; top: 1cm; left: 1cm; print-color-adjust: exact; }
 }
+[dir="rtl"] .kq aside a, [dir="rtl"] .kq aside button, [dir="rtl"] .kq th, [dir="rtl"] .kq td { text-align: right; }
+@media (max-width: 760px) { [dir="rtl"] .kq aside { left: auto; right: 0; } }
