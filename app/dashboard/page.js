@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
 import PasswordInput from "../../components/PasswordInput";
-import T from "../../components/T";
+import T, { useLang } from "../../components/T";
 import { LangButton } from "../../components/Tools";
 import DonateBox from "../../components/DonateBox";
 import "./dashboard.css";
@@ -14,6 +14,7 @@ const fields = [["full_name", "পূর্ণ নাম", "Full name"], ["phone
   ["address", "ঠিকানা", "Address"], ["profession", "পেশা", "Profession"], ["education", "শিক্ষাগত যোগ্যতা", "Education"]];
 
 export default function Dashboard() {
+  const lang = useLang();
   const [p, setP] = useState(null);
   const [tab, setTab] = useState("home");
   const [count, setCount] = useState("…");
@@ -21,7 +22,7 @@ export default function Dashboard() {
   const [open, setOpen] = useState(false);
   const [months, setMonths] = useState([]);
   const [notices, setNotices] = useState([]);
-  const [msg, setMsg] = useState("লোড হচ্ছে...");
+  const [msg, setMsg] = useState(<T bn="লোড হচ্ছে..." en="Loading..." ar="جارٍ التحميل..." />);
 
   useEffect(() => {
     try { setDark(localStorage.getItem("dark") === "1"); } catch {}
@@ -29,7 +30,7 @@ export default function Dashboard() {
       const { data } = await supabase.auth.getSession();
       if (!data.session) return window.location.replace("/login");
       const res = await supabase.from("profiles").select("*").eq("id", data.session.user.id).single();
-      if (res.error) return setMsg("প্রোফাইল পাওয়া যায়নি: " + res.error.message);
+      if (res.error) return setMsg(<><T bn="প্রোফাইল পাওয়া যায়নি" en="Profile not found" ar="لم يُعثر على الملف" />: {res.error.message}</>);
       setP(res.data);
       setMsg("");
       const n = await supabase.from("notices").select("*").order("id", { ascending: false }).limit(5);
@@ -49,37 +50,38 @@ export default function Dashboard() {
   async function save(e) {
     e.preventDefault();
     const res = await supabase.from("profiles").update(Object.fromEntries(new FormData(e.target))).eq("id", p.id).select().single();
-    if (res.error) return setMsg("সেভ হয়নি: " + res.error.message);
+    if (res.error) return setMsg(<><T bn="সেভ হয়নি" en="Not saved" ar="لم يتم الحفظ" />: {res.error.message}</>);
     setP(res.data);
-    setMsg("সেভ হয়েছে ✓");
+    setMsg(<T bn="সেভ হয়েছে ✓" en="Saved ✓" ar="تم الحفظ ✓" />);
   }
   async function changePassword(e) {
     e.preventDefault();
     const form = e.target;
     const { password, again } = Object.fromEntries(new FormData(form));
-    if (password !== again) return setMsg("দুটি পাসওয়ার্ড মেলেনি।");
+    if (password !== again) return setMsg(<T bn="দুটি পাসওয়ার্ড মেলেনি।" en="Passwords do not match." ar="كلمتا المرور غير متطابقتين." />);
     const { error } = await supabase.auth.updateUser({ password });
-    if (error) return setMsg("বদলানো যায়নি: " + error.message);
+    if (error) return setMsg(<><T bn="বদলানো যায়নি" en="Not changed" ar="لم يتم التغيير" />: {error.message}</>);
     form.reset();
-    setMsg("পাসওয়ার্ড বদলেছে ✓");
+    setMsg(<T bn="পাসওয়ার্ড বদলেছে ✓" en="Password changed ✓" ar="تم تغيير كلمة المرور ✓" />);
   }
   function toggleDark() {
     setDark(!dark);
     try { localStorage.setItem("dark", dark ? "0" : "1"); } catch {}
   }
 
-  if (!p) return <main className="kq-load"><p>{msg}</p><button onClick={logout}>লগআউট</button></main>;
+  if (!p) return <main className="kq-load"><p>{msg}</p><button onClick={logout}><T bn="লগআউট" en="Log out" ar="خروج" /></button></main>;
   const id = "KQ-" + String(p.member_no).padStart(4, "0");
   const done = Math.round((fields.filter(([k]) => p[k]).length / fields.length) * 100);
-  const joined = new Date(p.created_at).toLocaleDateString("bn-BD");
-  const invite = `খাদেমুল কুরআনে যুক্ত হোন। রেফারেল কোড: ${id}`;
+  const loc = { bn: "bn-BD", en: "en-GB", ar: "ar" }[lang];
+  const joined = new Date(p.created_at).toLocaleDateString(loc);
+  const invite = { bn: `খাদেমুল কুরআনে যুক্ত হোন। রেফারেল কোড: ${id}`, en: `Join Khademul Quran. Referral code: ${id}`, ar: `انضم إلى خادم القرآن. رمز الإحالة: ${id}` }[lang];
 
   const bars = [5, 4, 3, 2, 1, 0].map((back) => {
     const d = new Date();
     d.setDate(1);
     d.setMonth(d.getMonth() - back);
     const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-    return { key, label: d.toLocaleDateString("bn-BD", { month: "short" }), total: Number(months.find((m) => m.month === key)?.total || 0) };
+    return { key, label: d.toLocaleDateString(loc, { month: "short" }), total: Number(months.find((m) => m.month === key)?.total || 0) };
   });
   const max = Math.max(1, ...bars.map((b) => b.total));
 
@@ -87,7 +89,7 @@ export default function Dashboard() {
     const url = `${window.location.origin}/register?ref=${id}`;
     try {
       if (navigator.share) await navigator.share({ text: invite, url });
-      else { await navigator.clipboard.writeText(`${invite}\n${url}`); setMsg("কপি হয়েছে ✓"); }
+      else { await navigator.clipboard.writeText(`${invite}\n${url}`); setMsg(<T bn="কপি হয়েছে ✓" en="Copied ✓" ar="تم النسخ ✓" />); }
     } catch {}
   }
 
@@ -117,7 +119,7 @@ export default function Dashboard() {
         {tab === "home" && (
           <>
             {p.status !== "approved" && (
-              <p className="box">⏳ {p.status === "rejected" ? "আপনার আবেদন অনুমোদিত হয়নি। অফিসে যোগাযোগ করুন।" : "আপনার সদস্যপদ অনুমোদনের অপেক্ষায় আছে।"}</p>
+              <p className="box">⏳ {p.status === "rejected" ? <T bn="আপনার আবেদন অনুমোদিত হয়নি। অফিসে যোগাযোগ করুন।" en="Your application was not approved. Contact the office." ar="لم تتم الموافقة على طلبك. تواصل مع المكتب." /> : <T bn="আপনার সদস্যপদ অনুমোদনের অপেক্ষায় আছে।" en="Your membership is awaiting approval." ar="عضويتك قيد المراجعة." />}</p>
             )}
             {notices.map((n) => <p className="box" key={n.id}>📢 {n.body}</p>)}
             <div className="stats">
@@ -151,14 +153,14 @@ export default function Dashboard() {
           </>
         )}
 
-        {tab === "card" && p.status !== "approved" && <p className="box">অনুমোদনের পর পরিচয়পত্র পাওয়া যাবে।</p>}
+        {tab === "card" && p.status !== "approved" && <p className="box"><T bn="অনুমোদনের পর পরিচয়পত্র পাওয়া যাবে।" en="The ID card is available after approval." ar="تتوفر البطاقة بعد الموافقة." /></p>}
 
         {tab === "card" && p.status === "approved" && (
           <>
             <div className="idcard">
               <div className="idhead"><img src="/logo.svg" alt="" width="40" height="40" /><strong>খাদেমুল কুরআন</strong></div>
               <h3>{p.full_name}</h3>
-              <p>সদস্য আইডি: <strong>{id}</strong><br />মোবাইল: {p.phone}<br />জেলা: {p.district}<br />যোগদান: {joined}</p>
+              <p><T bn="সদস্য আইডি" en="Member ID" ar="رقم العضوية" />: <strong>{id}</strong><br /><T bn="মোবাইল" en="Mobile" ar="الهاتف" />: {p.phone}<br /><T bn="জেলা" en="District" ar="المحافظة" />: {p.district}<br /><T bn="যোগদান" en="Joined" ar="الانضمام" />: {joined}</p>
               <small>গভঃ রেজিঃ নং CRA-31533</small>
             </div>
             <button onClick={() => window.print()}><T bn="প্রিন্ট / PDF" en="Print / PDF" /></button>
