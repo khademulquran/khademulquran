@@ -1,4 +1,5 @@
 import T from "../../components/T";
+import { benefits, benefitNote } from "../../lib/benefits";
 import "./about.css";
 
 export const metadata = { title: "আমাদের সম্পর্কে", description: "খাদেমুল কুরআনের লক্ষ্য, উদ্দেশ্য, প্রতিষ্ঠাতা ও যুক্ত হওয়ার নিয়ম।" };
@@ -44,6 +45,17 @@ export default function About() {
         <div className="a-team">
           {team.map(([icon, bn, en]) => <div key={en}><b aria-hidden="true">{icon}</b><T bn={bn} en={en} /></div>)}
         </div>
+      </section>
+
+      <section id="benefits">
+        <h2><T bn="সদস্য হিসেবে যা পাবেন" en="What members get" ar="ماذا يستفيد العضو" /></h2>
+        <p className="center"><T bn="একটি সদস্যপদ, অসংখ্য কল্যাণের সম্ভাবনা।" en="One membership, many possibilities for good." ar="عضوية واحدة وأبواب خير كثيرة." /></p>
+        <div className="a-benefits">
+          {benefits.map(([bn, text, en, enText, ar, arText]) => (
+            <div key={en}><h3><T bn={bn} en={en} ar={ar} /></h3><p><T bn={text} en={enText} ar={arText} /></p></div>
+          ))}
+        </div>
+        <p className="center"><small><T bn={benefitNote} en="These are advice and help in finding opportunities, not a guarantee of treatment, jobs or money." ar="هذه مشورة ومساعدة في البحث عن الفرص، وليست ضمانًا للعلاج أو العمل أو المال." /></small></p>
       </section>
 
       <section>
